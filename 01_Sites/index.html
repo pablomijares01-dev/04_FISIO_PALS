@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Pacifico&display=swap" rel="stylesheet">
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; touch-action: manipulation; }
 
     :root {
       --verde: #1D2D5A;
@@ -534,15 +534,35 @@
       .nav-links.open { display: flex; }
       .nav-cta { display: none; }
       .hamburger { display: block; }
-      .nosotros-stats { gap: 12px; }
       .paquetes-grid { grid-template-columns: 1fr; }
-      .contacto-grid { grid-template-columns: 1fr; }
+      .contacto-grid { grid-template-columns: 1fr; max-width: 100%; }
+      .nosotros-stats { flex-wrap: wrap; gap: 12px; }
+      .stat-box { flex: 1 1 calc(33% - 8px); min-width: 100px; padding: 16px 12px; }
+      .stat-label { font-size: 0.72rem; }
+      .btn-wa-grande { font-size: 1rem; padding: 15px 28px; }
+      .redes-links { flex-wrap: wrap; gap: 10px; }
+      .section-sub { margin-bottom: 32px; }
     }
     @media (max-width: 480px) {
-      section { padding: 60px 16px; }
+      section { padding: 56px 16px; }
       .galeria-grid { grid-template-columns: 1fr; }
       .resenas-grid { grid-template-columns: 1fr; }
       .wa-tooltip { display: none; }
+      .nosotros-stats { flex-direction: column; gap: 10px; }
+      .stat-box { flex: unset; width: 100%; padding: 16px 20px; display: flex; align-items: center; gap: 14px; text-align: left; }
+      .stat-icon { margin-bottom: 0; }
+      .stat-label { font-size: 0.85rem; }
+      .btn-wa-grande { width: 100%; justify-content: center; font-size: 1rem; padding: 15px 20px; }
+      .red-btn { font-size: 0.82rem; padding: 9px 16px; }
+      .resena-card { padding: 20px 18px; }
+      .contacto-item { padding: 20px 16px; }
+      .hero-icon { width: 85vw; }
+      nav { padding: 10px 16px; }
+    }
+    @media (max-width: 360px) {
+      h1 { font-size: 2.2rem; }
+      .btn-hero { font-size: 0.95rem; padding: 13px 24px; }
+      .btn-wa-grande { font-size: 0.92rem; }
     }
   </style>
 </head>
