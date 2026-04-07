@@ -532,20 +532,46 @@
     }
 
     /* ── RESPONSIVE ── */
+
+    /* Tablet grande (≤1024px): servicios en 2 columnas */
+    @media (max-width: 1024px) {
+      .paquetes-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* Tablet (≤768px): nav móvil, columna única en servicios y contacto */
     @media (max-width: 768px) {
-      .nav-links { display: none; flex-direction: column; position: absolute; top: 64px; left: 0; right: 0; background: white; padding: 16px 24px 24px; box-shadow: 0 8px 24px rgba(0,0,0,0.10); gap: 16px; }
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 64px; left: 0; right: 0;
+        background: white;
+        padding: 16px 24px 24px;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.10);
+        gap: 16px;
+      }
       .nav-links.open { display: flex; }
       .nav-cta { display: none; }
       .hamburger { display: block; }
-      .nosotros-stats { gap: 12px; }
       .paquetes-grid { grid-template-columns: 1fr; }
-      .contacto-grid { grid-template-columns: 1fr; }
+      .contacto-grid { grid-template-columns: 1fr; max-width: 400px; }
+      .nosotros-stats { flex-wrap: wrap; gap: 12px; }
+      .stat-box { min-width: 140px; }
+      .resenas-grid { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+      .redes-links { flex-wrap: wrap; gap: 12px; }
+      .btn-wa-grande { padding: 16px 28px; font-size: 1rem; }
     }
+
+    /* Móvil (≤480px): una sola columna en todo */
     @media (max-width: 480px) {
       section { padding: 60px 16px; }
-      .galeria-grid { grid-template-columns: 1fr; }
+      .galeria-grid { grid-template-columns: 1fr; gap: 12px; }
       .resenas-grid { grid-template-columns: 1fr; }
+      .nosotros-stats { flex-direction: column; }
+      .stat-box { min-width: unset; width: 100%; }
+      .btn-wa-grande { width: 100%; justify-content: center; padding: 16px 20px; }
       .wa-tooltip { display: none; }
+      .contacto-item { padding: 20px 16px; }
     }
   </style>
 </head>
